@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Long-Form to Shorts AI Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="tag">Vertical Clip Engine</p>
+        <h1>Upload long-form video and auto-generate captioned YouTube Shorts</h1>
+        <p class="sub">
+          Handles chunked uploads for very large files, picks highlights with AI, stitches them into 9:16, and burns captions with your chosen font.
+        </p>
+      </section>
+
+      <section class="panel">
+        <form id="generator-form" class="form-grid">
+          <label class="field">
+            <span>Long Video File</span>
+            <input id="video-file" type="file" accept="video/*" required />
+          </label>
+
+          <label class="field">
+            <span>Target Duration (seconds)</span>
+            <input id="target-duration" type="number" min="15" max="59" value="55" />
+          </label>
+
+          <label class="field">
+            <span>Max Highlights</span>
+            <input id="max-highlights" type="number" min="1" max="10" value="6" />
+          </label>
+
+          <label class="field">
+            <span>Caption Font</span>
+            <select id="font-name">
+              <option value="Arial">Arial</option>
+              <option value="Impact">Impact</option>
+              <option value="Helvetica">Helvetica</option>
+              <option value="Verdana">Verdana</option>
+              <option value="Georgia">Georgia</option>
+              <option value="Trebuchet MS">Trebuchet MS</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Optional Custom Font (.ttf/.otf/.woff/.woff2)</span>
+            <input id="font-file" type="file" accept=".ttf,.otf,.woff,.woff2" />
+          </label>
+
+          <button id="start-button" type="submit">Generate Preview</button>
+        </form>
+
+        <div class="status-block">
+          <div class="meter-wrap">
+            <div class="meter-labels">
+              <span>Upload</span>
+              <span id="upload-percent">0%</span>
+            </div>
+            <progress id="upload-progress" max="100" value="0"></progress>
+          </div>
+
+          <div class="meter-wrap">
+            <div class="meter-labels">
+              <span>Processing</span>
+              <span id="job-percent">0%</span>
+            </div>
+            <progress id="job-progress" max="100" value="0"></progress>
+          </div>
+
+          <p id="status-text">Waiting for upload.</p>
+        </div>
+      </section>
+
+      <section id="preview" class="result hidden">
+        <h2>Caption Preview (TikTok Style)</h2>
+        <p class="sub">
+          Captions pop one word at a time. Review this preview, then apply the overlay to render your final video.
+        </p>
+        <div class="preview-player">
+          <video id="preview-video" controls playsinline></video>
+          <div id="preview-caption" class="preview-caption"></div>
+        </div>
+        <div class="placement-controls">
+          <label class="placement-field">
+            <span>Horizontal</span>
+            <input id="caption-x" type="range" min="0" max="100" step="1" value="50" />
+            <output id="caption-x-value">50%</output>
+          </label>
+          <label class="placement-field">
+            <span>Vertical</span>
+            <input id="caption-y" type="range" min="0" max="100" step="1" value="10" />
+            <output id="caption-y-value">10%</output>
+          </label>
+        </div>
+        <div id="cue-editor" class="cue-editor"></div>
+        <div class="preview-actions">
+          <button id="apply-captions-button" type="button">Apply Captions To Final Video</button>
+        </div>
+        <pre id="preview-meta"></pre>
+      </section>
+
+      <section id="result" class="result hidden">
+        <h2>Generated Vertical Short</h2>
+        <video id="result-video" controls playsinline></video>
+        <a id="download-link" class="download" href="#" download>Download MP4</a>
+        <pre id="result-meta"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
